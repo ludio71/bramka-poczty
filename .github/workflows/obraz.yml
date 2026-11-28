@@ -38,6 +38,10 @@ jobs:
             type=semver,pattern={{version}}
             type=sha
       - uses: docker/build-push-action@v7
+        # Rekord budowy (.dockerbuild) to artefakt Actions: bez tego leży 90 dni i zjada
+        # darmową pulę miejsca na artefakty konta (500 MB, wspólna dla repo prywatnych)
+        env:
+          DOCKER_BUILD_RECORD_RETENTION_DAYS: 7
         with:
           context: .
           push: true
